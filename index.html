@@ -334,7 +334,7 @@
           <div class="step-num">02</div>
           <div class="step-body">
             <h4>Pré-processar imagem</h4>
-            <p>Realce de contraste, Sobel, Otsu, morfologia e DBSCAN opcional.</p>
+            <p>Nos métodos convencionais: realce de contraste, Sobel, Otsu, morfologia e DBSCAN opcional. A IA semântica usa a imagem original.</p>
           </div>
         </div>
         <div class="pipeline-arrow">→</div>
@@ -342,7 +342,7 @@
           <div class="step-num">03</div>
           <div class="step-body">
             <h4>Vetorizar por preset</h4>
-            <p>Base Rust/WASM para extração; Uso do Solo prioriza partição raster por cor com contornos e vértices compartilhados.</p>
+            <p>Base Rust/WASM para extração; Uso do Solo oferece partição por cor ou IA semântica local, com contornos e vértices compartilhados.</p>
           </div>
         </div>
         <div class="pipeline-arrow">→</div>
@@ -657,7 +657,7 @@
         <div class="diff-card">
           <div class="diff-num">02</div>
           <h4>Arquitetura local-first</h4>
-          <p>Extração geométrica base em WASM com assistiva local opcional no runtime embarcado, sempre mantendo fallback controlado por preset e sem substituir a geração determinística principal.</p>
+          <p>Extração geométrica base em WASM e processamento local. Em Uso do Solo, a IA semântica é uma alternativa opcional à partição por cor.</p>
         </div>
         <div class="diff-card">
           <div class="diff-num">03</div>
@@ -672,8 +672,8 @@
         <div class="diff-card">
           <div class="diff-num">05</div>
           <h4>Presets especializados por cenário</h4>
-          <p>Cobertura detecta edificações sem preencher o terreno; Uso do Solo particiona a ROI por regiões de cor.
-            Ambos apoiam revisão e complementação manual, sem promessa de acurácia temática integral.</p>
+          <p>Cobertura detecta edificações sem preencher o terreno; Uso do Solo particiona a ROI por cor ou por classes previstas pela IA semântica local.
+            As previsões requerem revisão: vegetação herbácea não comprova pastagem, coníferas não comprovam silvicultura e o modelo não tem classe específica para estradas.</p>
         </div>
         <div class="diff-card">
           <div class="diff-num">06</div>

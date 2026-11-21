@@ -172,8 +172,8 @@
             <div class="pipeline-step">
               <div class="step-num">3</div>
               <div class="step-body">
-                <h4>vetorizar_imagem (Rust/WASM)</h4>
-                <p>Núcleo determinístico converte imagem em polígonos GeoJSON.</p>
+                <h4>Vetorização por preset</h4>
+                <p>Rust/WASM extrai polígonos; Uso do Solo também oferece partição raster por cor ou IA semântica local.</p>
               </div>
             </div>
             <div class="pipeline-step">
@@ -205,7 +205,7 @@
 
         <div class="callout">
           <strong>Princípio central:</strong> operação assistiva local com base determinística Rust/WASM.
-          Uso do Solo usa partição raster por cor como rota geométrica principal, com fallback por máscara/WASM.
+          Uso do Solo usa partição raster por cor como rota padrão e oferece segmentação semântica local opcional.
           Revisão de contornos, classes e complementação manual fazem parte do trabalho profissional.
         </div>
         <div class="callout callout-cyan">
@@ -697,17 +697,19 @@
             <div class="step-num">02</div>
             <div class="step-body">
               <h4>Pré-processar imagem</h4>
-              <p>Realce de contraste (<code>contrastBoost</code>), Sobel, Otsu, morfologia
-                (<code>morphologySize</code>), DBSCAN opcional (<code>clusterEps</code>, <code>clusterMinPts</code>).
+              <p>Nos métodos convencionais: realce de contraste (<code>contrastBoost</code>), Sobel, Otsu, morfologia
+                (<code>morphologySize</code>) e DBSCAN opcional (<code>clusterEps</code>, <code>clusterMinPts</code>).
+                A IA semântica usa a imagem original e dispensa DBSCAN e WASM.
               </p>
             </div>
           </div>
           <div class="pipeline-step">
             <div class="step-num">03</div>
             <div class="step-body">
-              <h4>vetorizar_imagem (WASM)</h4>
-              <p>Base64 PNG → núcleo Rust → <code>FeatureCollection</code> GeoJSON em coordenadas de pixel da
-                imagem, ainda sem georreferenciamento.</p>
+              <h4>Extração e segmentação</h4>
+              <p>O núcleo Rust extrai feições para o fluxo convencional. Em Uso do Solo, a partição por cor
+                permanece padrão; a alternativa local FLAIR-HUB produz classes por pixel antes da tesselação.
+                As classes previstas devem ser revisadas e não equivalem automaticamente às classes operacionais.</p>
             </div>
           </div>
           <div class="pipeline-step">
@@ -1553,7 +1555,7 @@
                 <td>RNF-02</td>
                 <td>Determinismo do núcleo</td>
                 <td><span class="badge-impl">Implementado</span></td>
-                <td>Base determinística WASM; Uso do Solo usa partição raster local por cor.</td>
+                <td>Base determinística WASM; Uso do Solo oferece partição local por cor ou por IA semântica.</td>
               </tr>
               <tr>
                 <td>RNF-03</td>
