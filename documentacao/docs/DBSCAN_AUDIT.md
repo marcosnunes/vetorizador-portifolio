@@ -11,7 +11,7 @@ O pipeline assistive-local usa extracao base deterministica em WASM. A persisten
 1. Execute uma vetorizacao com clustering habilitado para cada imagem e ROI de referencia.
 2. Exporte o diagnostico pela aplicacao e salve o JSON em `relatorio_Diagnostico/` ou `relatório_Diagnóstico/`.
 3. Execute `npm run qa:clustering:audit` para auditar o diagnostico mais recente.
-4. Para um arquivo especifico, execute `npm run qa:clustering:audit -- --diag=relatorio_Diagnostico/vetorizador-diagnostic-EXEMPLO.json`.
+4. Para um arquivo especifico, execute `npm run qa:clustering:audit -- --diag=relatorio_Diagnostico/diag_EXEMPLO.json`. Nomes antigos `vetorizador-diagnostic-*.json` continuam aceitos.
 
 O comando cria `qa-dbscan-audit-<timestamp>.json` no mesmo diretorio de diagnosticos.
 
