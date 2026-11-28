@@ -2,10 +2,10 @@
 
 ## Status Atual
 
-**Produto**: Vetorizador Inteligente (engenharia declarada 1.4.7; manifesto 1.4.7.0)
+**Produto**: Vetorizador Inteligente (engenharia declarada 1.4.8; manifesto 1.4.8.0; MSIX 1.4.8 gerado para submissão)
 **Evidência histórica abaixo**: pacote de teste 1.4.0.2, 7 de Novembro de 2026
 **Plataforma**: Windows 10/11 (x64)
-**Status geral**: ⚠️ O pacote histórico 1.4.0.2 foi instalado e passou no WACK geral e nas inferências locais com SAC enforced, com duas pendências opcionais. Esses resultados não comprovam empacotamento, instalação ou homologação da versão atual; certificação de distribuição permanece separada.
+**Status geral**: ⚠️ O pacote histórico 1.4.0.2 foi instalado e passou no WACK geral e nas inferências locais com SAC enforced, com duas pendências opcionais. Esses resultados não comprovam empacotamento, instalação ou homologação da versão atual 1.4.8; o MSIX gerado ainda não foi submetido e a certificação de distribuição permanece separada.
 
 O ciclo de 31/10 consolidou correções manuais, exportação de diagnóstico e
 topologia de Cobertura/Uso do Solo, com lint/build e regressões aprovados.

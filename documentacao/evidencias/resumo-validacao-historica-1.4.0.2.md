@@ -7,7 +7,7 @@
 - Pacote histórico: Vetorizador Inteligente 1.4.0.2 para Windows x64.
 - Data do reteste documentado: 07/11/2026.
 - Fonte: [Certificação e compliance do portfólio](../../certificacao-compliance.html#validacao-140) e [documentação de certificação](../docs/CERTIFICATION_AND_COMPLIANCE.md).
-- Versão declarada na revisão documental atual: 1.4.7 / manifesto 1.4.7.0. Os resultados históricos não comprovam que essa versão foi instalada, testada ou homologada.
+- Versão declarada na revisão documental atual: 1.4.8 / manifesto 1.4.8.0. Os resultados históricos não comprovam que essa versão foi instalada, testada ou homologada.
 
 ## Resultados relatados na documentação
 

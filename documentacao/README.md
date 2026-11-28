@@ -8,12 +8,12 @@ O Vetorizador é uma plataforma para equipes que precisam transformar imagem, ma
 
 ## Na Microsoft Store
 
-![Certificação](https://img.shields.io/badge/certifica%C3%A7%C3%A3o-Em%20Processamento-yellow.svg)
-![Versão de engenharia](https://img.shields.io/badge/engenharia-1.4.7-orange.svg)
+![Certificação](https://img.shields.io/badge/certifica%C3%A7%C3%A3o-Aguardando%20envio-yellow.svg)
+![Versão de engenharia](https://img.shields.io/badge/engenharia-1.4.8-orange.svg)
 
 <p><a href="https://apps.microsoft.com/detail/9N5XPHPBCLB4" target="_blank" rel="noopener noreferrer">Abrir a página do app na Microsoft Store</a></p>
 
-**Estado do projeto:** versão de engenharia **1.4.7** e versão **1.4.7.0** declarada no manifesto Windows atual. Esses números não indicam publicação ou certificação na Microsoft Store.
+**Estado do projeto:** versão de engenharia **1.4.8** e versão **1.4.8.0** declarada no manifesto Windows atual. O pacote MSIX **1.4.8** foi gerado para submissão; isso não indica envio ou certificação na Microsoft Store.
 
 **Histórico de validação:** o pacote de teste **1.4.0.2** passou no resultado geral do WACK (duas pendências opcionais) e nos testes locais de inferência de visão, OCR e memorial com SAC enforced. Esses resultados não se estendem ao próximo pacote nem equivalem à certificação Microsoft Store. Evidências e limites em [Certificação e Compliance](docs/CERTIFICATION_AND_COMPLIANCE.md).
 

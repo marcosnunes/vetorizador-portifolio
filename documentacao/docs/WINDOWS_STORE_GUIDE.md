@@ -2,7 +2,7 @@
 
 ## Status Atual
 
-**Versão declarada atual:** engenharia 1.4.7; manifesto 1.4.7.0. O pacote atual não é comprovado pelos testes históricos abaixo.
+**Versão declarada atual:** engenharia 1.4.8; manifesto 1.4.8.0. O MSIX 1.4.8 foi gerado para submissão, mas ainda não foi enviado à Store; os testes históricos abaixo não comprovam esta versão.
 **Evidência histórica:** 07/11/2026 — pacote de teste 1.4.0.2, instalado por atualização, com WACK geral PASS
 (duas pendências opcionais) e inferência local de visão, OCR e memorial
 verificada com SAC enforced. Isso não equivale à certificação Store.

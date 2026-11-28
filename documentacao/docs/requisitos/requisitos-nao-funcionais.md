@@ -1,6 +1,6 @@
 # Requisitos Não Funcionais
 
-> Evidências históricas: 31/10/2026 — produto 1.3.9 e manifesto 1.3.9.0. A versão atualmente declarada é 1.4.7 / 1.4.7.0; essas evidências não homologam o pacote atual.
+> Evidências históricas: 31/10/2026 — produto 1.3.9 e manifesto 1.3.9.0. A versão atualmente declarada é 1.4.8 / 1.4.8.0; essas evidências não homologam o pacote atual.
 
 ## 1. Visão geral
 
@@ -38,7 +38,7 @@ O sistema deve registrar informações suficientes para diagnosticar falhas em W
 
 ### RNF-08 Portabilidade de ambiente
 
-O produto deve operar em runtime desktop baseado em Electron no Windows. A configuração declara Node `>=20 <25`, Electron e geração de instalador NSIS/AppX; a versão declarada é 1.4.7 e o manifesto AppX declara 1.4.7.0.
+O produto deve operar em runtime desktop baseado em Electron no Windows. A configuração declara Node `>=20 <25`, Electron e geração de instalador NSIS/AppX; a versão declarada é 1.4.8 e o manifesto AppX declara 1.4.8.0. O MSIX 1.4.8 foi gerado para submissão; isso não representa homologação ou publicação.
 
 ### RNF-09 Robustez a falhas de dependência
 

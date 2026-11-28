@@ -4,7 +4,7 @@
 >
 > Os contratos abaixo foram conferidos nos handlers de `api/`, em `desktop/app-server.cjs` e no preload. Exemplos representam formatos aceitos/retornados; não criam rotas ou campos não implementados.
 >
-> Versão declarada atual: 1.4.7 / manifesto 1.4.7.0. O fechamento histórico não constitui homologação da versão atual; consulte os trechos atualizados de SIGEF e elevação abaixo.
+> Versão declarada atual: 1.4.8 / manifesto 1.4.8.0. O pacote MSIX 1.4.8 foi gerado para submissão, mas o fechamento histórico não constitui homologação da versão atual; consulte os trechos atualizados de SIGEF e elevação abaixo.
 
 ## Endpoints HTTP do servidor desktop
 

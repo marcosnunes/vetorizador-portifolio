@@ -1,6 +1,6 @@
 # Licenças do Vetorizador
 
-**Versão de engenharia declarada**: 1.4.7
+**Versão de engenharia declarada**: 1.4.8
 
 **Revisão das referências de altitude**: 28/11/2026; a tabela histórica não substitui inventário por release.
 

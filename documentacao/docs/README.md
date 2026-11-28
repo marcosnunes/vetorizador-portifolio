@@ -6,10 +6,10 @@ Este diretorio consolida a documentacao funcional, arquitetural, regulatoria e d
 
 ## Estado do projeto — 28/11/2026
 
-Versão de engenharia **1.4.7** e versão **1.4.7.0** declarada no manifesto
-Windows atual. A declaração não implica geração, homologação ou publicação do
-próximo pacote. Veja o [histórico de validação Windows](CERTIFICATION_AND_COMPLIANCE.md)
-para distinguir os testes já executados da atualização futura.
+Versão de engenharia **1.4.8** e versão **1.4.8.0** declarada no manifesto
+Windows atual. O pacote MSIX **1.4.8** foi gerado para submissão, ainda sem
+envio ou certificação Microsoft Store. Veja o [histórico de validação Windows](CERTIFICATION_AND_COMPLIANCE.md)
+para distinguir os testes já executados da versão atual.
 
 A integração IAT / GeoPR está no build desktop. A vetorização dos mosaicos
 disponíveis não exige confirmação no aplicativo; os termos do IAT continuam aplicáveis.

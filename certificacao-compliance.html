@@ -24,9 +24,9 @@
         <h1>Certificação Microsoft Store & Compliance</h1>
         <p>Registro de conformidade do Vetorizador Inteligente para publicação Windows, empacotamento, requisitos da Store e controles de segurança do runtime publicado.</p>
         <div class="audit-meta" aria-label="Identificação do dossiê">
-          <span><strong>Versão atual:</strong> 1.4.7 / manifesto 1.4.7.0</span>
+          <span><strong>Versão atual:</strong> 1.4.8 / manifesto 1.4.8.0 · MSIX gerado para submissão</span>
           <span><strong>Plataforma:</strong> Windows 10/11 x64</span>
-          <span><strong>Atualizado:</strong> 21/11/2026</span>
+          <span><strong>Atualizado:</strong> 28/11/2026</span>
         </div>
       </header>
 
@@ -34,10 +34,10 @@
         <section id="validacao-140">
           <h2>1. Status atual</h2>
           <ul>
-            <li><strong>Produto atual:</strong> Vetorizador Inteligente (v1.4.7; manifesto Windows 1.4.7.0)</li>
+            <li><strong>Produto atual:</strong> Vetorizador Inteligente (v1.4.8; manifesto Windows 1.4.8.0; MSIX gerado para submissão)</li>
             <li><strong>Evidência histórica:</strong> pacote de teste 1.4.0.2, retestado em 07/11/2026</li>
             <li><strong>Plataforma:</strong> Windows 10/11 (x64)</li>
-            <li><strong>Status geral:</strong> O pacote histórico 1.4.0.2 foi instalado, obteve WACK geral PASS e inferência local com SAC enforced. Esses resultados não homologam a versão 1.4.7.0; certificação de distribuição permanece pendente.</li>
+            <li><strong>Status geral:</strong> O pacote histórico 1.4.0.2 foi instalado, obteve WACK geral PASS e inferência local com SAC enforced. Esses resultados não homologam a versão 1.4.8.0; o MSIX atual foi gerado, mas ainda não foi enviado à Store, e a certificação de distribuição permanece pendente.</li>
           </ul>
           <p>O reteste de 07/11 concluiu lint, build, dez testes Node e quatro casos de preflight.
             O pacote foi instalado por atualização da mesma identidade, sem desinstalação.
@@ -158,7 +158,7 @@ npm run dist:win:store:test  # MSIX assinado para teste local</pre>
             <li>Pacote de teste assinado localmente, verificado por <code>Get-AuthenticodeSignature</code>.
               O pacote de submissão recebe assinatura Microsoft após certificação, não o certificado de desenvolvimento.</li>
             <li>Para construir uma revisão MSIX do manifesto atual, use <code>npm run dist:win:store:audit -- -Test</code>
-              e mantenha a revisão/versionamento definidos pelo pipeline. A versão atual declarada é 1.4.7.0.</li>
+              e mantenha a revisão/versionamento definidos pelo pipeline. A versão atual declarada é 1.4.8.0.</li>
           </ul>
         </section>
 
