@@ -34,6 +34,7 @@ if (isFile('documentacao/manifest.json')) {
     }
   }
   for (const file of ['README.md', 'LICENSE', 'vetoriza/LICENSE_MIT', 'vetoriza/LICENSE_APACHE',
+    'evidencias/resumo-validacao-historica-1.4.0.2.md',
     'docs/homologacao/Vetorizador_Auditoria_TI.pdf',
     'docs/homologacao/Vetorizador_Certificacao_Compliance.pdf',
     'docs/homologacao/Vetorizador_Licencas.pdf']) {

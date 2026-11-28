@@ -7,6 +7,7 @@ const portfolio = path.resolve(__dirname, '..');
 const source = path.resolve(portfolio, '..');
 const destination = path.join(portfolio, 'documentacao');
 const files = ['README.md', 'LICENSE', 'vetoriza/LICENSE_MIT', 'vetoriza/LICENSE_APACHE'];
+const portfolioFiles = ['evidencias/resumo-validacao-historica-1.4.0.2.md'];
 const historicalPdfs = [
   'docs/homologacao/Vetorizador_Auditoria_TI.pdf',
   'docs/homologacao/Vetorizador_Certificacao_Compliance.pdf',
@@ -22,6 +23,10 @@ function collect(folder) {
 }
 
 collect('docs');
+for (const file of portfolioFiles) {
+  if (!fs.existsSync(path.join(destination, file))) throw new Error(`Documento do portfólio indisponível: ${file}`);
+  files.push(file);
+}
 for (const pdf of historicalPdfs) {
   if (!files.includes(pdf)) {
     if (!fs.existsSync(path.join(destination, pdf))) {
@@ -32,6 +37,7 @@ for (const pdf of historicalPdfs) {
 }
 files.sort();
 for (const relative of files) {
+  if (portfolioFiles.includes(relative)) continue;
   const target = path.join(destination, relative);
   fs.mkdirSync(path.dirname(target), { recursive: true });
   const original = path.join(source, relative);
