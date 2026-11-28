@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acervo documental | Vetorizador</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .document-list { columns: 2 300px; padding-left: 1.4rem; }
+    .document-list li { margin: .55rem 0; overflow-wrap: anywhere; }
+    .document-content { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; font: inherit; }
+    .document-error { color: #a32a00; }
+  </style>
+</head>
+<body class="policy-page">
+  <main class="policy-main">
+    <div class="container policy-container">
+      <a class="policy-back" href="../index.html">← Voltar ao portfólio</a>
+      <header class="policy-header">
+        <span class="policy-kicker">Homologação e engenharia</span>
+        <h1>Acervo documental completo</h1>
+        <p>Documentos do aplicativo, requisitos, contratos, avaliações e planejamento autorizado para disponibilização. Os arquivos de texto são apresentados integralmente e podem ser baixados.</p>
+        <p>O acervo é uma cópia local da documentação do aplicativo. Antes de atualizar o portfólio, sincronize-o com <code>node scripts/sincronizar-documentacao.cjs</code>, executado na pasta do portfólio, e revise o conteúdo público.</p>
+        <p>Evidências históricas valem apenas para as versões e condições indicadas. Não há maturity level CMMI-DEV determinado nem homologação automática do pacote atual.</p>
+        <p>Os PDFs históricos podem conter informações desatualizadas; para TI, priorize o <a href="../auditoria-ti.html">dossiê revisado</a> e os documentos atuais.</p>
+      </header>
+      <section class="policy-card">
+        <p id="document-status" role="status">Carregando documentos...</p>
+        <div id="document-reader" hidden>
+          <p><a href="index.html">← Voltar ao índice</a> · <a id="document-download">Baixar original</a></p>
+          <h2 id="document-title"></h2>
+          <pre id="document-content" class="document-content"></pre>
+        </div>
+        <div id="document-index" hidden>
+          <h2>Páginas do portfólio</h2>
+          <p>As páginas também estão disponíveis para download em HTML. A formatação ao abrir uma cópia depende das folhas de estilo do site.</p>
+          <ul class="document-list">
+            <li><a href="../index.html">Portfólio</a> · <a href="../index.html" download>Baixar HTML</a></li>
+            <li><a href="../engenharia/index.html">Engenharia</a> · <a href="../engenharia/index.html" download>Baixar HTML</a></li>
+            <li><a href="../engenharia/abb.html">ABB do Vetorizador</a> · <a href="../engenharia/abb.html" download>Baixar HTML</a></li>
+            <li><a href="../auditoria-ti.html">Dossiê de TI</a> · <a href="../auditoria-ti.html" download>Baixar HTML</a></li>
+            <li><a href="../certificacao-compliance.html">Certificação e compliance</a> · <a href="../certificacao-compliance.html" download>Baixar HTML</a></li>
+            <li><a href="../maturidade-cmmi-dev.html">Maturidade CMMI-DEV</a> · <a href="../maturidade-cmmi-dev.html" download>Baixar HTML</a></li>
+            <li><a href="../licencas.html">Licenças</a> · <a href="../licencas.html" download>Baixar HTML</a></li>
+            <li><a href="../privacy-policy.html">Política de privacidade</a> · <a href="../privacy-policy.html" download>Baixar HTML</a></li>
+          </ul>
+          <h2>Documentos disponíveis</h2>
+          <ul id="document-list" class="document-list"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="acervo.js" defer></script>
+</body>
+</html>

@@ -623,8 +623,8 @@
                   <td>CORS/CSP no renderer</td>
                 </tr>
                 <tr>
-                  <td><code>/api/proxy/incra-wfs</code></td>
-                  <td>WFS Acervo Fundiário INCRA por UF e tema</td>
+                  <td><code>/api/proxy/sigef-geo</code></td>
+                  <td>WFS de parcelas SIGEF do Geoportal INCRA</td>
                   <td>CORS/CSP no renderer</td>
                 </tr>
                 <tr>
@@ -663,7 +663,7 @@
             <div class="card">
               <span class="card-icon">📡</span>
               <h4>sigef-wfs.js</h4>
-              <p>Consulta WFS completa ao Acervo Fundiário INCRA (SIGEF Público/Privado, SNCI, Assentamentos, Quilombolas, Terra Legal), detecção automática de UF pela ROI, normalização GeoJSON e proxy local.</p>
+              <p>Consulta paginada das parcelas SIGEF disponíveis no Geoportal INCRA por ROI. Cobertura integral e presença de outras bases fundiárias não foram comprovadas.</p>
             </div>
             <div class="card">
               <span class="card-icon">🌿</span>
@@ -674,7 +674,7 @@
               <span class="card-icon">📜</span>
               <h4>sigef-memorial.js</h4>
               <p>Comparação de vértices (haversine 5 m), herança de coordenadas SIGEF com prioridade por QRCODE em
-                ambiguidades, cota Z via SRTM, geração de DOCX/XLSX e exportação SHP confrontado com sanitização de nomes curtos.</p>
+                ambiguidades, estimativa opcional de cota SRTM/EGM96, geração de DOCX/XLSX e exportação SHP confrontado.</p>
             </div>
           </div>
         </div>
@@ -777,8 +777,8 @@
             <div class="step-num">01</div>
             <div class="step-body">
               <h4>Camada SIGEF ativa (WFS ou arquivo local)</h4>
-              <p>O confronto opera com camada SIGEF ativa por consulta WFS (ROI + UF detectada automaticamente, via
-                proxy local <code>/api/proxy/incra-wfs</code>) ou por importação local SHP/CSV.</p>
+              <p>O confronto opera com camada SIGEF ativa por consulta WFS por ROI, via
+                proxy local <code>/api/proxy/sigef-geo</code>, ou por importação local SHP/CSV.</p>
             </div>
           </div>
           <div class="pipeline-step">
@@ -811,9 +811,9 @@
             <div class="step-num">05</div>
             <div class="step-body">
               <h4>Cota Z</h4>
-              <p>Prioridade: metadados SIGEF → <code>coord[2]</code> do polígono → SRTM 30m via
-                <code>/api/proxy/elevation</code>. <code>coord[2] === 0</code> tratado como ausente. Campo
-                <code>altitudeSource</code>: <code>SIGEF</code>, <code>POLIGONO_CARREGADO</code> ou <code>SRTM</code>.
+              <p>Cotas informadas são preservadas, inclusive zero. A opção de estimativa consulta SRTM para vértices novos sem cota via
+                <code>/api/proxy/elevation</code> e converte com grade EGM96 local para altitude elipsoidal WGS84 aproximada.
+                A origem <code>SRTM_EGM96_EST</code> identifica estimativas, que não certificam precisão SIGEF e exigem validação profissional.
               </p>
             </div>
           </div>
@@ -831,7 +831,7 @@
         <div class="callout callout-cyan">
           <strong>Correções aplicadas em sigef-memorial.js:</strong> distância haversine (era <code>Math.hypot</code>
           em graus → 0,00 m); área geodésica (era <code>signedArea</code> em graus → 0,00 ha); tolerância de
-          certificação (era 0,00005° ≈ 0,05 mm → agora 5 m); <code>Z=0</code> do WFS tratado como ausente; prioridade
+          certificação (era 0,00005° ≈ 0,05 mm → agora 5 m); cotas zero informadas são preservadas; prioridade
           por QRCODE na resolução de nomes SIGEF em cenários com múltiplas camadas CSV; fallback de prefixo apenas para
           vértices sem correspondência SIGEF.
         </div>
@@ -1771,7 +1771,7 @@
             <div class="card">
               <span class="card-icon">🧾</span>
               <h4>SIGEF não carrega</h4>
-              <p>Verificar: disponibilidade do WFS INCRA por UF → proxy <code>/api/proxy/incra-wfs</code> → metadados de
+              <p>Verificar: disponibilidade do WFS Geoportal INCRA → proxy <code>/api/proxy/sigef-geo</code> → metadados de
                 consulta em <code>sigefQueryMetadata</code>.</p>
             </div>
           </div>

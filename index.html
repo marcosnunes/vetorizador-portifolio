@@ -203,7 +203,7 @@
       <div class="section-header">
         <span class="section-tag">Segurança Operacional</span>
         <h2>Runtime local endurecido para rede corporativa</h2>
-        <p>O produto roda como desktop web local com runtime publicado configurado para evitar que o shell local atue como porta de entrada reutilizável por páginas externas ou por navegação indevida.</p>
+        <p>O runtime inclui controles para reduzir riscos de abuso cross-site e navegação indevida. A segurança depende também da configuração e da validação pela TI; não há garantia de ausência de vulnerabilidades.</p>
         <p class="section-doc-link-wrap"><a href="engenharia/index.html#seguranca-runtime" class="section-doc-link">Abrir documentação técnica de segurança</a></p>
       </div>
       <div class="modules-grid">
@@ -269,7 +269,7 @@
             <li>Shift+clique para multi-seleção cruzada entre fontes</li>
             <li>Contorno cian unificado para qualquer polígono selecionado</li>
             <li>Clique simples abre propriedades; Shift+clique só seleciona</li>
-            <li>Consulta WFS completa ao Acervo Fundiário INCRA (SIGEF Público/Privado, SNCI, Assentamentos, Quilombolas e Imóveis Pendentes)</li>
+            <li>Consulta paginada das parcelas SIGEF disponíveis no Geoportal INCRA; cobertura integral e presença de outras bases fundiárias não foram comprovadas</li>
             <li>Consulta WFS direta ao SICAR (Cadastro Ambiental Rural) por área de interesse</li>
             <li>Confrontação SIGEF com memorial descritivo e cota Z</li>
             <li>Importação SIGEF por SHP de polígono ou SHP de pontos (coluna "de")</li>
@@ -397,12 +397,12 @@
         <div class="cap-card">
           <span class="cap-icon">🧾</span>
           <h4>Confrontação SIGEF</h4>
-          <p>Consulta via ROI no Acervo Fundiário (WFS) e importação local de camadas SIGEF (SHP/CSV), com seleção visual de parcelas e confronto com o imóvel de referência. O polígono de referência é escolhido por clique no mapa com desambiguação automática entre fontes sobrepostas.</p>
+          <p>Consulta por ROI ao WFS de parcelas SIGEF do Geoportal INCRA e importação local de camadas SHP/CSV, com seleção visual e confronto com imóvel de referência. A disponibilidade e a cobertura dependem da fonte oficial.</p>
         </div>
         <div class="cap-card">
           <span class="cap-icon">📝</span>
           <h4>Memorial descritivo</h4>
-          <p>Gera DOCX e XLSX com vértices certificados herdados das camadas SIGEF ativas. Em ambiguidade de múltiplos CSVs, prioriza pontos com QRCODE; vértices sem correspondência usam sequência do número-base digitado.</p>
+          <p>Gera DOCX e XLSX com vértices e proveniência de cotas. A estimativa opcional SRTM/EGM96 é aproximada, envia coordenadas ao OpenTopoData e exige validação profissional antes de uso no SIGEF; não é certificação.</p>
         </div>
         <div class="cap-card">
           <span class="cap-icon">📦</span>
@@ -740,7 +740,7 @@
         <div class="license-card license-dual">
           <div class="license-badge">MIT + Apache-2.0</div>
           <h4>Núcleo vetoriza/ (Rust/WASM)</h4>
-          <p>O módulo <code>vetoriza/</code> está disponível sob dupla licença MIT e Apache-2.0, a critério do usuário. Consulte os arquivos <code>LICENSE_MIT</code> e <code>LICENSE_APACHE</code> no repositório.</p>
+          <p>O módulo <code>vetoriza/</code> está disponível sob dupla licença MIT e Apache-2.0, a critério do usuário. Consulte as licenças <a href="documentacao/index.html?arquivo=vetoriza%2FLICENSE_MIT">MIT</a> e <a href="documentacao/index.html?arquivo=vetoriza%2FLICENSE_APACHE">Apache-2.0</a> no acervo.</p>
         </div>
       </div>
 
@@ -784,6 +784,7 @@
             Arquitetura, módulos, pipeline WASM, contratos técnicos, rastreabilidade de requisitos, padrões GoF e runbooks — toda a engenharia do Vetorizador em uma revista técnica completa.
           </p>
           <a href="engenharia/index.html" class="btn-primary engenharia-cta-btn">Ler documentação técnica →</a>
+          <p><a href="documentacao/index.html" class="proof-link">Acessar todos os documentos e o histórico de maturidade →</a></p>
         </div>
       </div>
     </div>

@@ -26,7 +26,7 @@
         <div class="audit-meta" aria-label="Identificação do dossiê">
           <span><strong>Versão atual:</strong> 1.4.7 / manifesto 1.4.7.0</span>
           <span><strong>Plataforma:</strong> Windows 10/11 x64</span>
-          <span><strong>Atualizado:</strong> 21/11/2026</span>
+          <span><strong>Revisão documental:</strong> 28/11/2026</span>
         </div>
       </header>
 
@@ -38,7 +38,7 @@
         <section>
           <h2>1. Sumário executivo</h2>
           <p>O Vetorizador Inteligente é um aplicativo desktop para Windows, construído sobre Electron, que auxilia na extração assistida de polígonos a partir de ortofotos carregadas localmente pelo usuário (mapa OpenStreetMap apenas como referência), PDFs de matrícula e shapefiles, com apoio de um núcleo determinístico em Rust/WebAssembly.</p>
-          <p>A aplicação adota persistência local-first: não há backend em nuvem próprio, telemetria enviada ao fabricante nem sincronização remota dos dados do usuário. As comunicações externas são chamadas pontuais a serviços públicos governamentais e de geocodificação, detalhadas na Seção 3.</p>
+          <p>A aplicação adota persistência local-first, sem sincronização remota operacional com o fabricante. Consultas externas enviam dados necessários a serviços de terceiros; fontes de imagem podem ser configuradas pelo usuário. Este dossiê não substitui testes de segurança ou homologação corporativa.</p>
         </section>
 
         <section>
@@ -55,23 +55,26 @@
 
         <section>
           <h2>3. Superfície de comunicação externa</h2>
-          <p>As chamadas usam a pilha de rede do Chromium por meio de <code>electron.net</code>, respeitando proxy e PAC configurados no Windows.</p>
+          <p>Há proxies HTTP locais <code>/api/proxy/*</code> e chamadas de imagem pela pilha de rede do Electron. A configuração de proxy/PAC do Windows pode influenciar conexões; compatibilidade com a política de cada empresa requer teste no ambiente. Um proxy local do app não é necessariamente um proxy de rede corporativo.</p>
           <div class="audit-table-wrap">
             <table class="audit-table">
               <thead><tr><th>Destino</th><th>Protocolo</th><th>Finalidade</th><th>Dados enviados</th></tr></thead>
               <tbody>
                 <tr><td><code>geoserver.car.gov.br</code></td><td>HTTPS/443</td><td>Consulta WFS pública do SICAR</td><td>Bounding box e UF</td></tr>
-                <tr><td><code>acervofundiario.incra.gov.br</code></td><td>HTTPS/443</td><td>Consulta WFS do SIGEF/INCRA</td><td>Bounding box e UF</td></tr>
+                <tr><td><code>geoportal.incra.gov.br</code></td><td>HTTPS/443</td><td>WFS de parcelas SIGEF disponíveis</td><td>Bounding box e parâmetros da consulta</td></tr>
                 <tr><td><code>nominatim.openstreetmap.org</code></td><td>HTTPS/443</td><td>Geocodificação</td><td>Texto de busca ou latitude/longitude</td></tr>
                 <tr><td><code>api.opentopodata.org</code></td><td>HTTPS/443</td><td>Consulta altimétrica SRTM</td><td>Lista de coordenadas</td></tr>
+                <tr><td><code>tile.openstreetmap.org</code></td><td>HTTPS/443</td><td>Mapa de referência</td><td>Tiles solicitados e dados de conexão</td></tr>
+                <tr><td>Servidor de imagem informado pelo usuário</td><td>HTTP ou HTTPS</td><td>Ortofotos e serviços de mapa</td><td>URL, parâmetros espaciais e dados de conexão; pode apontar para rede interna</td></tr>
               </tbody>
             </table>
           </div>
           <ul class="audit-check-list">
-            <li>Imagens, PDFs, shapefiles e geometrias vetorizadas não são enviados a esses serviços.</li>
+            <li>Consultas de mapa, endereço, área e altitude transmitem seus parâmetros às fontes. O servidor de imagens escolhido recebe as requisições necessárias.</li>
             <li>O servidor local não é acessível por outras máquinas da rede.</li>
             <li>Não há analytics, telemetria, crash reporting ou verificação remota de licença.</li>
             <li>As rotas locais <code>/api/*</code> validam origem e rejeitam chamadas cross-site típicas contra localhost.</li>
+            <li>Loopback e validação de origem não isolam o serviço de processos maliciosos na própria máquina. O carregamento de imagens aceita destinos definidos pelo usuário, inclusive internos; avaliar controles de saída, HTTP e políticas de rede antes da homologação.</li>
           </ul>
         </section>
 
@@ -121,7 +124,7 @@
             <li>Núcleo Rust/WASM sob dupla licença MIT/Apache-2.0.</li>
             <li>Distribuição gratuita, sem bloqueio comercial ou validação remota de licença.</li>
           </ul>
-          <p>Consulte a <a href="licencas.html">relação completa de licenças e componentes</a>.</p>
+          <p>Consulte o <a href="licencas.html">inventário de licenças e componentes</a>; ele não é um SBOM completo.</p>
         </section>
 
         <section>
@@ -171,21 +174,21 @@
 
         <section>
           <h2>10. Checklist para avaliação de TI</h2>
+          <p>Controles documentados no código não comprovam que o pacote instalado foi testado no ambiente corporativo. A TI deve verificar a versão efetivamente instalada, as políticas de rede e os riscos residuais.</p>
           <div class="audit-table-wrap">
             <table class="audit-table audit-check-table">
               <thead><tr><th>Item</th><th>Situação</th></tr></thead>
               <tbody>
-                <tr><td>Instalação e execução sem privilégios administrativos</td><td><span class="audit-status">Atendido</span></td></tr>
-                <tr><td>Somente loopback local, sem portas expostas à rede</td><td><span class="audit-status">Atendido</span></td></tr>
-                <tr><td>Comunicação externa restrita a HTTPS e destinos identificados</td><td><span class="audit-status">Atendido</span></td></tr>
-                <tr><td>Proxy corporativo resolvido pela pilha do Chromium</td><td><span class="audit-status">Atendido</span></td></tr>
-                <tr><td>Sem telemetria ou envio de arquivos ao fabricante</td><td><span class="audit-status">Atendido</span></td></tr>
-                <tr><td>Operação local sem dependência de nuvem</td><td><span class="audit-status">Atendido</span></td></tr>
-                <tr><td>Renderer isolado e em sandbox</td><td><span class="audit-status">Atendido</span></td></tr>
-                <tr><td>Bloqueio de abuso cross-site contra localhost</td><td><span class="audit-status">Atendido</span></td></tr>
-                <tr><td>Assets operacionais servidos localmente, sem CDN runtime</td><td><span class="audit-status">Atendido</span></td></tr>
-                <tr><td>DevTools fechadas por padrão no pacote final</td><td><span class="audit-status">Atendido</span></td></tr>
-                <tr><td>Sem atualização automática silenciosa</td><td><span class="audit-status">Atendido</span></td></tr>
+                <tr><td>Instalação e execução sem privilégios administrativos</td><td><span class="audit-status">Configuração por usuário; validar no ambiente</span></td></tr>
+                <tr><td>Servidor restrito a loopback</td><td><span class="audit-status">Configurado; não impede acesso por processos locais</span></td></tr>
+                <tr><td>Destinos externos e transporte</td><td><span class="audit-status">Fontes de imagem escolhidas pelo usuário aceitam HTTP ou HTTPS, inclusive endereços internos; validar política</span></td></tr>
+                <tr><td>Proxy corporativo / PAC</td><td><span class="audit-status">Validar na configuração corporativa</span></td></tr>
+                <tr><td>Persistência e envio ao fabricante</td><td><span class="audit-status">Local-first documentado; serviços externos recebem parâmetros das consultas</span></td></tr>
+                <tr><td>Operação local</td><td><span class="audit-status">Parcial; mapa e consultas dependem de rede</span></td></tr>
+                <tr><td>Renderer isolado e em sandbox</td><td><span class="audit-status">Configurado; verificar pacote instalado</span></td></tr>
+                <tr><td>Mitigações cross-site contra localhost</td><td><span class="audit-status">Configuradas; não equivalem a garantia de bloqueio universal</span></td></tr>
+                <tr><td>Assets operacionais locais</td><td><span class="audit-status">Documentado; verificar pacote instalado</span></td></tr>
+                <tr><td>DevTools e atualização automática</td><td><span class="audit-status">Controles documentados; verificar pacote instalado</span></td></tr>
                 <tr><td>Assinatura do MSIX de teste 1.4.0.2</td><td><span class="audit-status">Valid no dispositivo de desenvolvimento; 428 componentes nativos verificados</span></td></tr>
                 <tr><td>WACK do MSIX 1.4.0.2</td><td><span class="audit-status audit-status-review">PASS geral, 22/24 testes; arquivos compactados e referências a APIs de início de processos são pendências opcionais</span></td></tr>
                 <tr><td>Runtime com Smart App Control enforced</td><td><span class="audit-status">Visão, OCR e memorial executaram inferência real no dispositivo testado</span></td></tr>

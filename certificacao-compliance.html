@@ -37,7 +37,7 @@
             <li><strong>Produto atual:</strong> Vetorizador Inteligente (v1.4.7; manifesto Windows 1.4.7.0)</li>
             <li><strong>Evidência histórica:</strong> pacote de teste 1.4.0.2, retestado em 07/11/2026</li>
             <li><strong>Plataforma:</strong> Windows 10/11 (x64)</li>
-            <li><strong>Status geral:</strong> Pacote de teste instalado, WACK geral PASS e inferência local verificada com SAC enforced; certificação de distribuição pendente.</li>
+            <li><strong>Status geral:</strong> O pacote histórico 1.4.0.2 foi instalado, obteve WACK geral PASS e inferência local com SAC enforced. Esses resultados não homologam a versão 1.4.7.0; certificação de distribuição permanece pendente.</li>
           </ul>
           <p>O reteste de 07/11 concluiu lint, build, dez testes Node e quatro casos de preflight.
             O pacote foi instalado por atualização da mesma identidade, sem desinstalação.
@@ -72,11 +72,12 @@
           <h3>Identificação das evidências</h3>
           <p>MSIX de teste 1.4.0.2: 6.259.758.000 bytes. SHA-256:
             <code>9CAF5D254680DFB9F11B4F56A6FE9715DF99FE67E4397282C0D2B51AD41083AE</code>.</p>
-          <p>Relatórios preservados no projeto desktop em
+          <p>Os relatórios históricos foram registrados no projeto desktop em
             <code>release/packaging-audit/resume-1402-20261107-1652/</code>:
             <code>verified-msix.json</code>, <code>final-signing.log</code>, <code>wack-1402.xml</code>,
             <code>installed-runtime-tests.json</code>, <code>ci-policies.json</code> e <code>ci-runtime-events.json</code>.
-            Este portfólio resume as evidências; não hospeda o pacote nem os logs locais.</p>
+            Esses arquivos não foram encontrados no workspace desta revisão e não estão disponíveis neste portfólio.
+            O resumo não substitui os relatórios originais; eles precisam ser recuperados e revisados antes de eventual publicação.</p>
         </section>
 
         <section>
@@ -173,10 +174,10 @@ npm run dist:win:store:test  # MSIX assinado para teste local</pre>
         <section>
           <h2>8. Documentação relacionada</h2>
           <ul>
-            <li><a href="../docs/WINDOWS_STORE_GUIDE.md">docs/WINDOWS_STORE_GUIDE.md</a> — fluxo completo de build para a Windows Store.</li>
-            <li><a href="../docs/WINUI_COMPARISON.md">docs/WINUI_COMPARISON.md</a> — comparativa arquitetural Electron vs WinUI 3.</li>
-            <li><a href="../docs/licencas.md">docs/licencas.md</a> — licenças do produto e de dependências de terceiros.</li>
-            <li><a href="../docs/engenharia-software/seguranca-superficie-de-ataque.md">docs/engenharia-software/seguranca-superficie-de-ataque.md</a> — superfície de ataque e controles ativos do runtime desktop.</li>
+            <li><a href="documentacao/index.html?arquivo=docs%2FWINDOWS_STORE_GUIDE.md">Guia Windows Store</a> — fluxo de build para a Windows Store.</li>
+            <li><a href="documentacao/index.html?arquivo=docs%2FWINUI_COMPARISON.md">Comparativa Electron vs WinUI</a>.</li>
+            <li><a href="documentacao/index.html?arquivo=docs%2Flicencas.md">Licenças do produto e dependências</a>.</li>
+            <li><a href="documentacao/index.html?arquivo=docs%2Fengenharia-software%2Fseguranca-superficie-de-ataque.md">Superfície de ataque e controles do runtime</a>.</li>
           </ul>
         </section>
       </article>

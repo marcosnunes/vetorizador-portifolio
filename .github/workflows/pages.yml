@@ -31,13 +31,18 @@ jobs:
           mkdir -p dist
           cp -R assets dist/
           cp -R engenharia dist/
+          cp -R documentacao dist/
           if [ -f CNAME ]; then cp CNAME dist/; fi
           cp favicon.ico dist/
           cp index.html dist/
+          cp auditoria-ti.html certificacao-compliance.html licencas.html maturidade-cmmi-dev.html dist/
           cp og-preview.svg dist/
           cp privacy-policy.html dist/
           cp style.css dist/
           touch dist/.nojekyll
+
+      - name: Validate published documents and links
+        run: node scripts/verificar-site.cjs dist
 
       - name: Inspect artifact payload
         run: |
